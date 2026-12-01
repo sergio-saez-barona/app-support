@@ -65,7 +65,7 @@ The constructor:
 
 ### Built-in Commands
 
-Four commands are registered by default:
+Five commands are registered by default:
 
 | Name    | Class                   | Description                    |
 |---------|-------------------------|--------------------------------|
@@ -73,6 +73,7 @@ Four commands are registered by default:
 | `list`  | `Commands\ListCommand`  | Lists all available commands. The descriptions of the sections and the commands are word-wrapped like the ones of `help`. |
 | `about` | `Commands\AboutCommand` | Shows application information (authors and description; a long `app.info.brief` is word-wrapped to the terminal width, at most 100 columns). |
 | `dump-config` | `Commands\DumpConfigCommand` | `dump-config [--force] <command> [file]` writes a template of a configuration file ([ConfigFile](#configfile)) for a command: its `[command]` table with, for each option, its description and its default value, all commented. Options with no default show their label as the value, and the ones that can be repeated a list. The `config-file` options and the arguments are not included. Without `file` it writes to the standard output; with it, the file must not exist unless `--force` is given. |
+| `version` | `Commands\VersionCommand` | `version [options]` (`-s`/`--name`, `-n`/`--number`, `-d`/`--date`) shows the version of the application, from `app.info` of `config/app.php`: without options `<name> version <number> (<date>)`; with options (like `uname`) only what is asked, in the order name, number, date, separated by a space (e.g. `version --number` gives `1.2.3`). No logo and no colors, so it can be used in scripts. |
 
 Additional commands are loaded from the `console` configuration file (`config/console.php`), which must return an array
 with either a `commands` key (flat list) or a `sections` key (commands grouped by sections).

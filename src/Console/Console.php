@@ -28,6 +28,7 @@ class Console extends Container
         "list" => \AppSupport\Console\Commands\ListCommand::class,
         "about" => \AppSupport\Console\Commands\AboutCommand::class,
         "dump-config" => \AppSupport\Console\Commands\DumpConfigCommand::class,
+        "version" => \AppSupport\Console\Commands\VersionCommand::class,
     ];
 
     /**

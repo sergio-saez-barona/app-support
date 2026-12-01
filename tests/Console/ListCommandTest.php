@@ -83,6 +83,7 @@ final class ListCommandTest extends AppTestCase
         $this->assertMatchesRegularExpression('/^  dump-config /', $lines[2]);
         $this->assertMatchesRegularExpression('/^  help /', $lines[3]);
         $this->assertMatchesRegularExpression('/^  list /', $lines[4]);
+        $this->assertMatchesRegularExpression('/^  version /', $lines[5]);
     }
 
     public function testNoOtherCommandsWhenEverythingIsInASection(): void
@@ -93,6 +94,7 @@ final class ListCommandTest extends AppTestCase
             'list' => \AppSupport\Console\Commands\ListCommand::class,
             'about' => \AppSupport\Console\Commands\AboutCommand::class,
             'dump-config' => \AppSupport\Console\Commands\DumpConfigCommand::class,
+            'version' => \AppSupport\Console\Commands\VersionCommand::class,
         ]]]]);
         $this->columns(120);
 
@@ -110,7 +112,7 @@ final class ListCommandTest extends AppTestCase
         $output = $this->runCommand(['list']);
 
         $this->assertStringContainsString('Available commands:', $output);
-        foreach (['alpha', 'zeta', 'help', 'list', 'about', 'dump-config'] as $name) {
+        foreach (['alpha', 'zeta', 'help', 'list', 'about', 'dump-config', 'version'] as $name) {
             $this->assertMatchesRegularExpression("/^  {$name} /m", $output);
         }
     }
