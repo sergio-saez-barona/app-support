@@ -1,6 +1,6 @@
 <?php
 
-namespace AppSupport\Tests\Support;
+namespace Ssaezba\AppSupport\Tests\Support;
 
 /**
  * Thrown by TestLogger instead of ending the process, when the application logs a fatal error

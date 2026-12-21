@@ -1,8 +1,8 @@
 <?php
-namespace AppSupport\Tests\Support;
+namespace Ssaezba\AppSupport\Tests\Support;
 
-use AppSupport\Console\Argument;
-use AppSupport\Console\Command;
+use Ssaezba\AppSupport\Console\Argument;
+use Ssaezba\AppSupport\Console\Command;
 
 /**
  * Command to check the template of the configuration file: every kind of option

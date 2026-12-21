@@ -1,8 +1,8 @@
 <?php
 
-namespace AppSupport\Console;
+namespace Ssaezba\AppSupport\Console;
 
-use AppSupport\Contracts\Config;
+use Ssaezba\AppSupport\Contracts\Config;
 
 abstract class Option extends CLIItem
 {

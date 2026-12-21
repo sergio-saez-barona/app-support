@@ -15,12 +15,12 @@
       "src/Support/helpers.php"
     ],
     "psr-4": {
-      "AppSupport\\": "src"
+      "Ssaezba\\AppSupport\\": "src"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "AppSupport\\Tests\\": "tests"
+      "Ssaezba\\AppSupport\\Tests\\": "tests"
     }
   },
   "bin": [

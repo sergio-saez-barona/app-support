@@ -1,8 +1,8 @@
 <?php
 
-namespace AppSupport\Tests\Tools;
+namespace Ssaezba\AppSupport\Tests\Tools;
 
-use AppSupport\Tools\BumpVersionCli;
+use Ssaezba\AppSupport\Tools\BumpVersionCli;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

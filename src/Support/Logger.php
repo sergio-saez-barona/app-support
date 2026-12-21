@@ -6,7 +6,7 @@
  * Time: 19:20
  */
 
-namespace AppSupport\Support;
+namespace Ssaezba\AppSupport\Support;
 
 use Psr\Log\AbstractLogger;
 use Psr\Log\LogLevel;

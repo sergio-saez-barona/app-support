@@ -1,13 +1,13 @@
 <?php
 
-namespace AppSupport\Support\Facades;
+namespace Ssaezba\AppSupport\Support\Facades;
 
 use Psr\Log\LoggerInterface;
 use Psr\Log\LogLevel;
 
 /**
  * Class Log
- * @package AppSupport\Support\Facades
+ * @package Ssaezba\AppSupport\Support\Facades
  *
  * @method static emergency($message, array $context = array());
  * @method static alert($message, array $context = array());

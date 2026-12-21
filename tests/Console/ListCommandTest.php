@@ -1,12 +1,12 @@
 <?php
 
-namespace AppSupport\Tests\Console;
+namespace Ssaezba\AppSupport\Tests\Console;
 
-use AppSupport\Tests\AppTestCase;
-use AppSupport\Tests\Support\AlphaCommand;
-use AppSupport\Tests\Support\BetaCommand;
-use AppSupport\Tests\Support\GammaCommand;
-use AppSupport\Tests\Support\ZetaCommand;
+use Ssaezba\AppSupport\Tests\AppTestCase;
+use Ssaezba\AppSupport\Tests\Support\AlphaCommand;
+use Ssaezba\AppSupport\Tests\Support\BetaCommand;
+use Ssaezba\AppSupport\Tests\Support\GammaCommand;
+use Ssaezba\AppSupport\Tests\Support\ZetaCommand;
 
 /**
  * The list command: commands grouped in sections, and the descriptions wrapped to the width of the terminal
@@ -90,11 +90,11 @@ final class ListCommandTest extends AppTestCase
     {
         $this->boot(['sections' => [['title' => 'All', 'commands' => [
             'alpha' => AlphaCommand::class,
-            'help' => \AppSupport\Console\Commands\HelpCommand::class,
-            'list' => \AppSupport\Console\Commands\ListCommand::class,
-            'about' => \AppSupport\Console\Commands\AboutCommand::class,
-            'dump-config' => \AppSupport\Console\Commands\DumpConfigCommand::class,
-            'version' => \AppSupport\Console\Commands\VersionCommand::class,
+            'help' => \Ssaezba\AppSupport\Console\Commands\HelpCommand::class,
+            'list' => \Ssaezba\AppSupport\Console\Commands\ListCommand::class,
+            'about' => \Ssaezba\AppSupport\Console\Commands\AboutCommand::class,
+            'dump-config' => \Ssaezba\AppSupport\Console\Commands\DumpConfigCommand::class,
+            'version' => \Ssaezba\AppSupport\Console\Commands\VersionCommand::class,
         ]]]]);
         $this->columns(120);
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace AppSupport\Support\Facades;
+namespace Ssaezba\AppSupport\Support\Facades;
 
-use AppSupport\Contracts\Container;
+use Ssaezba\AppSupport\Contracts\Container;
 use RuntimeException;
 
 abstract class Facade

@@ -1,12 +1,12 @@
 <?php
 
-namespace AppSupport\Console;
+namespace Ssaezba\AppSupport\Console;
 
-use AppSupport\Config\ConfigFileError;
-use AppSupport\Config\FileParser;
-use AppSupport\Config\TomlFileParser;
-use AppSupport\Contracts\Config;
-use AppSupport\Support\Facades\Log;
+use Ssaezba\AppSupport\Config\ConfigFileError;
+use Ssaezba\AppSupport\Config\FileParser;
+use Ssaezba\AppSupport\Config\TomlFileParser;
+use Ssaezba\AppSupport\Contracts\Config;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 /**
  * An option (e.g. --config <file>, the name is chosen by the application) with a file that gives values to the other options of the command, so the

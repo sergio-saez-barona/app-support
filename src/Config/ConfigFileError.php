@@ -1,6 +1,6 @@
 <?php
 
-namespace AppSupport\Config;
+namespace Ssaezba\AppSupport\Config;
 
 /**
  * A configuration file whose contents cannot be read

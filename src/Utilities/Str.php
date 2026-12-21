@@ -1,6 +1,6 @@
 <?php
 
-namespace AppSupport\Utilities;
+namespace Ssaezba\AppSupport\Utilities;
 
 class Str
 {

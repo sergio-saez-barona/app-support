@@ -3,7 +3,7 @@
 Facades provide a static interface to services registered in the application container. Under the hood, static method
 calls are forwarded to the resolved singleton instance via `__callStatic`.
 
-All facades extend `AppSupport\Support\Facades\Facade`.
+All facades extend `Ssaezba\AppSupport\Support\Facades\Facade`.
 
 ---
 
@@ -30,9 +30,9 @@ All facades extend `AppSupport\Support\Facades\Facade`.
 
 ## Cache
 
-`AppSupport\Support\Facades\Cache`
+`Ssaezba\AppSupport\Support\Facades\Cache`
 
-Facade for the `AppSupport\Contracts\CacheInterface` singleton.
+Facade for the `Ssaezba\AppSupport\Contracts\CacheInterface` singleton.
 
 Provides a simple key-value cache.
 
@@ -49,7 +49,7 @@ Provides a simple key-value cache.
 ### Example
 
 ```php
-use AppSupport\Support\Facades\Cache;
+use Ssaezba\AppSupport\Support\Facades\Cache;
 
 Cache::set('user.count', 42);
 $count = Cache::get('user.count', 0);
@@ -68,9 +68,9 @@ Cache::flush();
 
 ## Config
 
-`AppSupport\Support\Facades\Config`
+`Ssaezba\AppSupport\Support\Facades\Config`
 
-Facade for the `AppSupport\Contracts\Config` singleton (backed by `AppSupport\Config\Repository`).
+Facade for the `Ssaezba\AppSupport\Contracts\Config` singleton (backed by `Ssaezba\AppSupport\Config\Repository`).
 
 Provides dot-notation access to configuration values. Registered automatically by `Console` during bootstrap.
 
@@ -109,7 +109,7 @@ Config::load('database', 'db');
 ### Example
 
 ```php
-use AppSupport\Support\Facades\Config;
+use Ssaezba\AppSupport\Support\Facades\Config;
 
 // Set application info
 Config::set('app.info.name', 'My CLI Tool');
@@ -126,9 +126,9 @@ $dbConfig = Config::load('database');
 
 ## Log
 
-`AppSupport\Support\Facades\Log`
+`Ssaezba\AppSupport\Support\Facades\Log`
 
-Facade for the `Psr\Log\LoggerInterface` singleton (backed by `AppSupport\Support\Logger`).
+Facade for the `Psr\Log\LoggerInterface` singleton (backed by `Ssaezba\AppSupport\Support\Logger`).
 
 Provides PSR-3 compatible logging to `STDERR` with colored level prefixes. Registered automatically by `Console` during
 bootstrap.
@@ -182,7 +182,7 @@ Each message is prefixed with a level indicator:
 ### Example
 
 ```php
-use AppSupport\Support\Facades\Log;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 Log::info("Processing started");
 Log::incTab();

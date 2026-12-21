@@ -1,10 +1,10 @@
 <?php
 
-namespace AppSupport\Support;
+namespace Ssaezba\AppSupport\Support;
 
 use LogicException;
 
-class Container implements \AppSupport\Contracts\Container
+class Container implements \Ssaezba\AppSupport\Contracts\Container
 {
     /**
      * The current globally available container (if any).

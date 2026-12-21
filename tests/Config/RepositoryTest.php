@@ -1,10 +1,10 @@
 <?php
 
-namespace AppSupport\Tests\Config;
+namespace Ssaezba\AppSupport\Tests\Config;
 
-use AppSupport\Config\Repository;
-use AppSupport\Support\Facades\Config;
-use AppSupport\Tests\AppTestCase;
+use Ssaezba\AppSupport\Config\Repository;
+use Ssaezba\AppSupport\Support\Facades\Config;
+use Ssaezba\AppSupport\Tests\AppTestCase;
 
 final class RepositoryTest extends AppTestCase
 {

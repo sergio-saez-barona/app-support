@@ -1,8 +1,8 @@
 <?php
 
-namespace AppSupport\Tests\Console;
+namespace Ssaezba\AppSupport\Tests\Console;
 
-use AppSupport\Tests\AppTestCase;
+use Ssaezba\AppSupport\Tests\AppTestCase;
 
 final class AboutCommandTest extends AppTestCase
 {

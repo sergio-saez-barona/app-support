@@ -1,6 +1,6 @@
 <?php
 
-namespace AppSupport\Support;
+namespace Ssaezba\AppSupport\Support;
 
 use LogicException;
 

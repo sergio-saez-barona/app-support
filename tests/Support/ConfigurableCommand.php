@@ -1,10 +1,10 @@
 <?php
 
-namespace AppSupport\Tests\Support;
+namespace Ssaezba\AppSupport\Tests\Support;
 
-use AppSupport\Console\Argument;
-use AppSupport\Console\Command;
-use AppSupport\Contracts\Config;
+use Ssaezba\AppSupport\Console\Argument;
+use Ssaezba\AppSupport\Console\Command;
+use Ssaezba\AppSupport\Contracts\Config;
 
 /**
  * A command whose options, flags and arguments are given by the test. It is created directly (not by

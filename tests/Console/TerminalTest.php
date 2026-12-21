@@ -1,8 +1,8 @@
 <?php
 
-namespace AppSupport\Tests\Console;
+namespace Ssaezba\AppSupport\Tests\Console;
 
-use AppSupport\Console\Terminal;
+use Ssaezba\AppSupport\Console\Terminal;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -154,7 +154,7 @@ final class TerminalTest extends TestCase
     {
         $env = getenv();
         unset($env['COLUMNS']);
-        $code = 'require ' . var_export(APP_SUPPORT_TESTS_AUTOLOAD, true) . '; echo \AppSupport\Console\Terminal::getWidth(' . ($withDefault ? '55' : '') . ');';
+        $code = 'require ' . var_export(APP_SUPPORT_TESTS_AUTOLOAD, true) . '; echo \Ssaezba\AppSupport\Console\Terminal::getWidth(' . ($withDefault ? '55' : '') . ');';
         $process = proc_open([PHP_BINARY, '-r', $code], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, [...$env, ...$environment]);
         $output = stream_get_contents($pipes[1]);
         fclose($pipes[1]);

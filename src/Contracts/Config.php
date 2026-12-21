@@ -1,6 +1,6 @@
 <?php
 
-namespace AppSupport\Contracts;
+namespace Ssaezba\AppSupport\Contracts;
 
 interface Config
 {

@@ -1,9 +1,9 @@
 <?php
 
-namespace AppSupport\Tests\Console;
+namespace Ssaezba\AppSupport\Tests\Console;
 
-use AppSupport\Tests\AppTestCase;
-use AppSupport\Tests\Support\DemoCommand;
+use Ssaezba\AppSupport\Tests\AppTestCase;
+use Ssaezba\AppSupport\Tests\Support\DemoCommand;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**

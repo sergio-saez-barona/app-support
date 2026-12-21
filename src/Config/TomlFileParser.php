@@ -1,6 +1,6 @@
 <?php
 
-namespace AppSupport\Config;
+namespace Ssaezba\AppSupport\Config;
 
 use PhpCollective\Toml\Exception\ParseException;
 use PhpCollective\Toml\Exception\TomlException;

@@ -1,6 +1,6 @@
 <?php
 
-use AppSupport\Console\Console;
+use Ssaezba\AppSupport\Console\Console;
 
 if (!function_exists('app')) {
     /**

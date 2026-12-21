@@ -1,11 +1,11 @@
 <?php
-namespace AppSupport\Config;
+namespace Ssaezba\AppSupport\Config;
 
-use AppSupport\Console\ConfigFile;
-use AppSupport\Console\Flag;
-use AppSupport\Console\Command;
-use AppSupport\Console\Option;
-use AppSupport\Console\Value;
+use Ssaezba\AppSupport\Console\ConfigFile;
+use Ssaezba\AppSupport\Console\Flag;
+use Ssaezba\AppSupport\Console\Command;
+use Ssaezba\AppSupport\Console\Option;
+use Ssaezba\AppSupport\Console\Value;
 
 /**
  * Builds the template of a configuration file (TOML) for a command: a table with the name of the command

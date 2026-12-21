@@ -1,16 +1,16 @@
 <?php
 
-namespace AppSupport\Tests\Console;
+namespace Ssaezba\AppSupport\Tests\Console;
 
-use AppSupport\Console\ConfigFile;
-use AppSupport\Console\InputDirectory;
-use AppSupport\Console\OutputDirectory;
-use AppSupport\Console\Value;
-use AppSupport\Support\Facades\Config;
-use AppSupport\Tests\AppTestCase;
-use AppSupport\Tests\Support\AlphaCommand;
-use AppSupport\Tests\Support\ConfigurableCommand;
-use AppSupport\Tests\Support\LoggedError;
+use Ssaezba\AppSupport\Console\ConfigFile;
+use Ssaezba\AppSupport\Console\InputDirectory;
+use Ssaezba\AppSupport\Console\OutputDirectory;
+use Ssaezba\AppSupport\Console\Value;
+use Ssaezba\AppSupport\Support\Facades\Config;
+use Ssaezba\AppSupport\Tests\AppTestCase;
+use Ssaezba\AppSupport\Tests\Support\AlphaCommand;
+use Ssaezba\AppSupport\Tests\Support\ConfigurableCommand;
+use Ssaezba\AppSupport\Tests\Support\LoggedError;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
@@ -381,7 +381,7 @@ final class ConfigFileTest extends AppTestCase
 
     public function testAnotherParserCanBeAdded(): void
     {
-        $parser = new class implements \AppSupport\Config\FileParser {
+        $parser = new class implements \Ssaezba\AppSupport\Config\FileParser {
             public function parse(string $contents): array
             {
                 return json_decode($contents, true);

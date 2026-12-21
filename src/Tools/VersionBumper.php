@@ -1,6 +1,6 @@
 <?php
 
-namespace AppSupport\Tools;
+namespace Ssaezba\AppSupport\Tools;
 
 /**
  * Reads and changes the version of a PHP application or library, in the places where it is written:

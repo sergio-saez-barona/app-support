@@ -1,10 +1,10 @@
 <?php
-namespace AppSupport\Tests\Console;
+namespace Ssaezba\AppSupport\Tests\Console;
 
-use AppSupport\Config\TomlFileParser;
-use AppSupport\Tests\AppTestCase;
-use AppSupport\Tests\Support\LoggedError;
-use AppSupport\Tests\Support\TemplateCommand;
+use Ssaezba\AppSupport\Config\TomlFileParser;
+use Ssaezba\AppSupport\Tests\AppTestCase;
+use Ssaezba\AppSupport\Tests\Support\LoggedError;
+use Ssaezba\AppSupport\Tests\Support\TemplateCommand;
 
 /**
  * The dump-config command: a template of a configuration file with the options of a command, commented

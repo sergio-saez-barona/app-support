@@ -10,14 +10,14 @@ foreach ($autoloaders as $autoloader) {
         break;
     }
 }
-if (!class_exists(\AppSupport\Console\Console::class)) {
+if (!class_exists(\Ssaezba\AppSupport\Console\Console::class)) {
     fwrite(STDERR, "Autoloader not found. Run 'composer install' first.\n");
     exit(1);
 }
 
 // The classes of the tests, which a project that includes this package does not autoload
 spl_autoload_register(function (string $class): void {
-    $prefix = 'AppSupport\\Tests\\';
+    $prefix = 'Ssaezba\\AppSupport\\Tests\\';
     if (str_starts_with($class, $prefix)) {
         $file = __DIR__ . '/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
         if (file_exists($file)) {

@@ -1,6 +1,6 @@
 <?php
 
-namespace AppSupport\Config;
+namespace Ssaezba\AppSupport\Config;
 
 /**
  * Reads the contents of a configuration file (the file of a ConfigFile option) as a PHP array

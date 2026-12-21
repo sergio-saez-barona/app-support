@@ -1,8 +1,8 @@
 <?php
 
-namespace AppSupport\Support;
+namespace Ssaezba\AppSupport\Support;
 
-use AppSupport\Contracts\CacheInterface;
+use Ssaezba\AppSupport\Contracts\CacheInterface;
 
 class Cache implements CacheInterface
 {

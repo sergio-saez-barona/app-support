@@ -6,13 +6,13 @@
  * Time: 15:48
  */
 
-namespace AppSupport\Console;
+namespace Ssaezba\AppSupport\Console;
 
-use AppSupport\Config\Repository;
-use AppSupport\Support\Container;
-use AppSupport\Support\Facades\Config;
-use AppSupport\Support\Facades\Facade;
-use AppSupport\Support\Facades\Log;
+use Ssaezba\AppSupport\Config\Repository;
+use Ssaezba\AppSupport\Support\Container;
+use Ssaezba\AppSupport\Support\Facades\Config;
+use Ssaezba\AppSupport\Support\Facades\Facade;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 class Console extends Container
 {
@@ -24,11 +24,11 @@ class Console extends Container
      */
     private array $sections = [];
     private array $commands = [
-        "help" => \AppSupport\Console\Commands\HelpCommand::class,
-        "list" => \AppSupport\Console\Commands\ListCommand::class,
-        "about" => \AppSupport\Console\Commands\AboutCommand::class,
-        "dump-config" => \AppSupport\Console\Commands\DumpConfigCommand::class,
-        "version" => \AppSupport\Console\Commands\VersionCommand::class,
+        "help" => \Ssaezba\AppSupport\Console\Commands\HelpCommand::class,
+        "list" => \Ssaezba\AppSupport\Console\Commands\ListCommand::class,
+        "about" => \Ssaezba\AppSupport\Console\Commands\AboutCommand::class,
+        "dump-config" => \Ssaezba\AppSupport\Console\Commands\DumpConfigCommand::class,
+        "version" => \Ssaezba\AppSupport\Console\Commands\VersionCommand::class,
     ];
 
     /**
@@ -54,12 +54,12 @@ class Console extends Container
         $this->register("repository", Repository::class);
 
         // Config interface and singleton to support Config facade
-        $this->alias(\AppSupport\Contracts\Config::class, "config");
-        $this->singleton(\AppSupport\Contracts\Config::class, Repository::class);
+        $this->alias(\Ssaezba\AppSupport\Contracts\Config::class, "config");
+        $this->singleton(\Ssaezba\AppSupport\Contracts\Config::class, Repository::class);
 
         // Config interface and singleton to support Log facade
         $this->alias(\Psr\Log\LoggerInterface::class, "logger");
-        $this->singleton(\Psr\Log\LoggerInterface::class, \AppSupport\Support\Logger::class);
+        $this->singleton(\Psr\Log\LoggerInterface::class, \Ssaezba\AppSupport\Support\Logger::class);
 
 
     }

@@ -1,16 +1,16 @@
 <?php
 
-namespace AppSupport\Tests\Console;
+namespace Ssaezba\AppSupport\Tests\Console;
 
-use AppSupport\Console\Commands\AboutCommand;
-use AppSupport\Console\Commands\HelpCommand;
-use AppSupport\Console\Commands\ListCommand;
-use AppSupport\Tests\AppTestCase;
-use AppSupport\Tests\Support\AlphaCommand;
-use AppSupport\Tests\Support\BetaCommand;
-use AppSupport\Tests\Support\GammaCommand;
-use AppSupport\Tests\Support\LoggedError;
-use AppSupport\Tests\Support\ZetaCommand;
+use Ssaezba\AppSupport\Console\Commands\AboutCommand;
+use Ssaezba\AppSupport\Console\Commands\HelpCommand;
+use Ssaezba\AppSupport\Console\Commands\ListCommand;
+use Ssaezba\AppSupport\Tests\AppTestCase;
+use Ssaezba\AppSupport\Tests\Support\AlphaCommand;
+use Ssaezba\AppSupport\Tests\Support\BetaCommand;
+use Ssaezba\AppSupport\Tests\Support\GammaCommand;
+use Ssaezba\AppSupport\Tests\Support\LoggedError;
+use Ssaezba\AppSupport\Tests\Support\ZetaCommand;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**

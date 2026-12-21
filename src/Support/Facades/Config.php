@@ -1,10 +1,10 @@
 <?php
 
-namespace AppSupport\Support\Facades;
+namespace Ssaezba\AppSupport\Support\Facades;
 
 /**
  * Class Config
- * @package AppSupport\Support\Facades
+ * @package Ssaezba\AppSupport\Support\Facades
  *
  * @method static set(string $key, $value);
  * @method static get(string $key, $default = null);
@@ -21,6 +21,6 @@ class Config extends Facade
      */
     protected static function getFacadeAccessor(): string
     {
-        return \AppSupport\Contracts\Config::class;
+        return \Ssaezba\AppSupport\Contracts\Config::class;
     }
 }

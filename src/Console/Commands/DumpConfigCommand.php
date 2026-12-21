@@ -1,12 +1,12 @@
 <?php
-namespace AppSupport\Console\Commands;
+namespace Ssaezba\AppSupport\Console\Commands;
 
-use AppSupport\Config\ConfigTemplate;
-use AppSupport\Console\Argument;
-use AppSupport\Console\Command;
-use AppSupport\Console\Console;
-use AppSupport\Console\Terminal;
-use AppSupport\Support\Facades\Log;
+use Ssaezba\AppSupport\Config\ConfigTemplate;
+use Ssaezba\AppSupport\Console\Argument;
+use Ssaezba\AppSupport\Console\Command;
+use Ssaezba\AppSupport\Console\Console;
+use Ssaezba\AppSupport\Console\Terminal;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 /**
  * Writes a template of a TOML configuration file for a command and their default values

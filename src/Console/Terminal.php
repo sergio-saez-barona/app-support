@@ -5,7 +5,7 @@
  * @author: ssaez
  */
 
-namespace AppSupport\Console;
+namespace Ssaezba\AppSupport\Console;
 
 
 class Terminal

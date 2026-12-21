@@ -1,6 +1,6 @@
 <?php
 
-namespace AppSupport\Tools;
+namespace Ssaezba\AppSupport\Tools;
 
 /**
  * Command line of php-bump-version: changes the version of the project in the current directory. It is

@@ -1,8 +1,8 @@
 <?php
-namespace AppSupport\Console\Commands;
+namespace Ssaezba\AppSupport\Console\Commands;
 
-use AppSupport\Console\Command;
-use AppSupport\Support\Facades\Config;
+use Ssaezba\AppSupport\Console\Command;
+use Ssaezba\AppSupport\Support\Facades\Config;
 
 /**
  * Prints the version of the application, in a form that is easy to use in scripts: no logo, no colors.

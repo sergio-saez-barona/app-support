@@ -1,6 +1,6 @@
 <?php
 
-namespace AppSupport\Tests\Support;
+namespace Ssaezba\AppSupport\Tests\Support;
 
 use Psr\Log\AbstractLogger;
 use Psr\Log\LogLevel;

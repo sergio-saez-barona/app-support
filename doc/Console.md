@@ -1,6 +1,6 @@
 # Console Classes
 
-The `AppSupport\Console` namespace provides the building blocks for creating CLI applications. It handles command
+The `Ssaezba\AppSupport\Console` namespace provides the building blocks for creating CLI applications. It handles command
 registration, argument and option parsing, terminal output with colors, and application bootstrapping.
 
 ## Class Hierarchy
@@ -25,7 +25,7 @@ Container
 
 ## CLIItem
 
-`AppSupport\Console\CLIItem` — Abstract base class for all CLI elements (commands, arguments, and options).
+`Ssaezba\AppSupport\Console\CLIItem` — Abstract base class for all CLI elements (commands, arguments, and options).
 
 ### Properties
 
@@ -47,7 +47,7 @@ Container
 
 ## Console
 
-`AppSupport\Console\Console` — The main application class. Extends `AppSupport\Support\Container` and acts as the
+`Ssaezba\AppSupport\Console\Console` — The main application class. Extends `Ssaezba\AppSupport\Support\Container` and acts as the
 service container, command registry, and entry point for the CLI application.
 
 ### Constructor
@@ -143,7 +143,7 @@ Behavior:
 - The `list` command prints the sections in order, each with its title, optional description and commands. Registered
   commands that belong to no section (e.g. the built-in `help`, `list` and `about`) are printed at the end in an
   *Other commands* section, sorted by name. To place them elsewhere, include them in a section
-  (`'help' => \AppSupport\Console\Commands\HelpCommand::class`).
+  (`'help' => \Ssaezba\AppSupport\Console\Commands\HelpCommand::class`).
 
 **config/app.php** — May return:
 
@@ -163,7 +163,7 @@ aliases are lazy-loaded.
 
 ## Command
 
-`AppSupport\Console\Command` — Abstract base class for all commands. Extends `CLIItem`.
+`Ssaezba\AppSupport\Console\Command` — Abstract base class for all commands. Extends `CLIItem`.
 
 ### Properties
 
@@ -328,7 +328,7 @@ to a reference to that subtree.
 
 ## Argument
 
-`AppSupport\Console\Argument` — Represents a positional command argument. Extends `CLIItem`.
+`Ssaezba\AppSupport\Console\Argument` — Represents a positional command argument. Extends `CLIItem`.
 
 ### Constructor
 
@@ -351,7 +351,7 @@ new Argument(string $name, string $description, bool $required = true, bool $mul
 
 ## InputFile
 
-`AppSupport\Console\InputFile` — An `Argument` subclass that validates the value is a readable file.
+`Ssaezba\AppSupport\Console\InputFile` — An `Argument` subclass that validates the value is a readable file.
 
 Overrides `parse()` to check that the file exists and is readable. Logs an error and returns `false` otherwise.
 
@@ -359,7 +359,7 @@ Overrides `parse()` to check that the file exists and is readable. Logs an error
 
 ## Option
 
-`AppSupport\Console\Option` — Abstract base class for command options (flags and values). Extends `CLIItem`.
+`Ssaezba\AppSupport\Console\Option` — Abstract base class for command options (flags and values). Extends `CLIItem`.
 
 ### Constructor
 
@@ -389,7 +389,7 @@ new Option(string $longName, string $shortName = "", string $path = "")
 
 ## Flag
 
-`AppSupport\Console\Flag` — A boolean option (no value argument). Extends `Option`.
+`Ssaezba\AppSupport\Console\Flag` — A boolean option (no value argument). Extends `Option`.
 
 ### Behavior
 
@@ -410,7 +410,7 @@ new Option(string $longName, string $shortName = "", string $path = "")
 
 ## Value
 
-`AppSupport\Console\Value` — An option that takes a value argument. Extends `Option`.
+`Ssaezba\AppSupport\Console\Value` — An option that takes a value argument. Extends `Option`.
 
 ### Usage
 
@@ -435,7 +435,7 @@ new Option(string $longName, string $shortName = "", string $path = "")
 
 ## InputDirectory
 
-`AppSupport\Console\InputDirectory` — A `Value` subclass that validates the value is a readable directory.
+`Ssaezba\AppSupport\Console\InputDirectory` — A `Value` subclass that validates the value is a readable directory.
 
 ### Constructor
 
@@ -450,7 +450,7 @@ readable.
 
 ## OutputDirectory
 
-`AppSupport\Console\OutputDirectory` — A `Value` subclass for output directories.
+`Ssaezba\AppSupport\Console\OutputDirectory` — A `Value` subclass for output directories.
 
 ### Constructor
 
@@ -471,7 +471,7 @@ When `errorIfExist` is `true`, parsing fails if the directory already exists.
 
 ## ConfigFile
 
-`AppSupport\Console\ConfigFile` — A `Value` option whose file gives values to the other options of
+`Ssaezba\AppSupport\Console\ConfigFile` — A `Value` option whose file gives values to the other options of
 the command, so the options that are always the same do not have to be typed every time. It is declared with the type
 `config-file`:
 
@@ -553,7 +553,7 @@ Its description is `"Configuration file with values for the options (the command
 | `getFiles()`                                | `string[]` | The files given in the command line, in order.                                                               |
 | `valuesFor(string $command, array $commands)` | `array`  | The layers (one per file, highest priority first), each with `file`, `section` (its table), `common`, and `unknownSections`. |
 
-A `FileParser` (`AppSupport\Config\FileParser`) has one method, `parse(string $contents): array`, that returns the keys
+A `FileParser` (`Ssaezba\AppSupport\Config\FileParser`) has one method, `parse(string $contents): array`, that returns the keys
 of the file with their values (and the tables as arrays with names) or throws a `ConfigFileError`.
 `TomlFileParser` is the one of TOML.
 
@@ -561,7 +561,7 @@ of the file with their values (and the tables as arrays with names) or throws a 
 
 ## OptionList
 
-`AppSupport\Console\OptionList` — Manages a collection of options for a command.
+`Ssaezba\AppSupport\Console\OptionList` — Manages a collection of options for a command.
 
 ### Constants
 
@@ -587,7 +587,7 @@ of the file with their values (and the tables as arrays with names) or throws a 
 
 ## Terminal
 
-`AppSupport\Console\Terminal` — Static utility class for colored terminal output using ANSI escape codes.
+`Ssaezba\AppSupport\Console\Terminal` — Static utility class for colored terminal output using ANSI escape codes.
 
 ### Color Constants
 

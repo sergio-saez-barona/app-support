@@ -1,9 +1,9 @@
 <?php
 
-namespace AppSupport\Console;
+namespace Ssaezba\AppSupport\Console;
 
-use AppSupport\Contracts\Config;
-use AppSupport\Support\Facades\Log;
+use Ssaezba\AppSupport\Contracts\Config;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 class OptionList
 {

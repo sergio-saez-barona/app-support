@@ -6,7 +6,7 @@
  * Time: 12:58
  */
 
-namespace AppSupport\Support;
+namespace Ssaezba\AppSupport\Support;
 
 abstract class BasicEnum
 {

@@ -1,10 +1,10 @@
 <?php
 
-namespace AppSupport\Tests\Console;
+namespace Ssaezba\AppSupport\Tests\Console;
 
-use AppSupport\Tests\AppTestCase;
-use AppSupport\Tests\Support\ConfigurableCommand;
-use AppSupport\Tests\Support\LoggedError;
+use Ssaezba\AppSupport\Tests\AppTestCase;
+use Ssaezba\AppSupport\Tests\Support\ConfigurableCommand;
+use Ssaezba\AppSupport\Tests\Support\LoggedError;
 
 /**
  * Command::parse(): options before arguments, the arguments in order, and the errors

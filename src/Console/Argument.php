@@ -5,10 +5,10 @@
  * @author: ssaez
  */
 
-namespace AppSupport\Console;
+namespace Ssaezba\AppSupport\Console;
 
 
-use AppSupport\Support\Facades\Log;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 class Argument extends CLIItem
 {

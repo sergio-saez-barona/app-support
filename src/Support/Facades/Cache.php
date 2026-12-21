@@ -1,10 +1,10 @@
 <?php
 
-namespace AppSupport\Support\Facades;
+namespace Ssaezba\AppSupport\Support\Facades;
 
 /**
  * Class Cache
- * @package AppSupport\Support\Facades
+ * @package Ssaezba\AppSupport\Support\Facades
  *
  * @method static set(string $key, $value);
  * @method static get(string $key, $default = null);
@@ -12,7 +12,7 @@ namespace AppSupport\Support\Facades;
  * @method static unset(string $key);
  * @method static flush();
  */
-class Cache extends \AppSupport\Support\Facades\Facade
+class Cache extends \Ssaezba\AppSupport\Support\Facades\Facade
 {
     /**
      * Get the registered name of the component.
@@ -21,6 +21,6 @@ class Cache extends \AppSupport\Support\Facades\Facade
      */
     protected static function getFacadeAccessor(): string
     {
-        return \AppSupport\Contracts\CacheInterface::class;
+        return \Ssaezba\AppSupport\Contracts\CacheInterface::class;
     }
 }

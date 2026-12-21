@@ -1,11 +1,11 @@
 <?php
 
-namespace AppSupport\Tests;
+namespace Ssaezba\AppSupport\Tests;
 
-use AppSupport\Console\Console;
-use AppSupport\Support\Facades\Facade;
-use AppSupport\Support\Facades\Log;
-use AppSupport\Tests\Support\TestLogger;
+use Ssaezba\AppSupport\Console\Console;
+use Ssaezba\AppSupport\Support\Facades\Facade;
+use Ssaezba\AppSupport\Support\Facades\Log;
+use Ssaezba\AppSupport\Tests\Support\TestLogger;
 use PHPUnit\Framework\TestCase;
 
 /**

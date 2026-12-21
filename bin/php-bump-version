@@ -18,9 +18,9 @@ foreach ($autoloaders as $autoloader) {
         break;
     }
 }
-if (!class_exists(\AppSupport\Tools\BumpVersionCli::class)) {
+if (!class_exists(\Ssaezba\AppSupport\Tools\BumpVersionCli::class)) {
     fwrite(STDERR, "error: Composer autoloader not found. Run 'composer install' first.\n");
     exit(1);
 }
 
-exit((new \AppSupport\Tools\BumpVersionCli())->run(array_slice($argv, 1), getcwd()));
+exit((new \Ssaezba\AppSupport\Tools\BumpVersionCli())->run(array_slice($argv, 1), getcwd()));

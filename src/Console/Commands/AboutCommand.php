@@ -1,13 +1,13 @@
 <?php
 
 
-namespace AppSupport\Console\Commands;
+namespace Ssaezba\AppSupport\Console\Commands;
 
 
-use AppSupport\Console\Command;
-use AppSupport\Console\Console;
-use AppSupport\Console\Terminal;
-use AppSupport\Support\Facades\Config;
+use Ssaezba\AppSupport\Console\Command;
+use Ssaezba\AppSupport\Console\Console;
+use Ssaezba\AppSupport\Console\Terminal;
+use Ssaezba\AppSupport\Support\Facades\Config;
 
 class AboutCommand extends Command
 {

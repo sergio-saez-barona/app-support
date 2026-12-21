@@ -1,9 +1,9 @@
 <?php
 
-namespace AppSupport\Tests\Support;
+namespace Ssaezba\AppSupport\Tests\Support;
 
-use AppSupport\Console\Argument;
-use AppSupport\Console\Command;
+use Ssaezba\AppSupport\Console\Argument;
+use Ssaezba\AppSupport\Console\Command;
 
 /**
  * Command to check the help: labels of several lengths, descriptions with several lines and long ones

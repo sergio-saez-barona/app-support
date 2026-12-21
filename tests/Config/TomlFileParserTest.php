@@ -1,9 +1,9 @@
 <?php
 
-namespace AppSupport\Tests\Config;
+namespace Ssaezba\AppSupport\Tests\Config;
 
-use AppSupport\Config\ConfigFileError;
-use AppSupport\Config\TomlFileParser;
+use Ssaezba\AppSupport\Config\ConfigFileError;
+use Ssaezba\AppSupport\Config\TomlFileParser;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

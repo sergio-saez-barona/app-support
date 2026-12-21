@@ -1,9 +1,9 @@
 <?php
 
-namespace AppSupport\Config;
+namespace Ssaezba\AppSupport\Config;
 
 use ArrayAccess;
-use AppSupport\Contracts\Config;
+use Ssaezba\AppSupport\Contracts\Config;
 
 class Repository implements ArrayAccess, Config
 {

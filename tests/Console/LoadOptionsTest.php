@@ -1,11 +1,11 @@
 <?php
 
-namespace AppSupport\Tests\Console;
+namespace Ssaezba\AppSupport\Tests\Console;
 
-use AppSupport\Console\Value;
-use AppSupport\Tests\AppTestCase;
-use AppSupport\Tests\Support\ConfigurableCommand;
-use AppSupport\Tests\Support\LoggedError;
+use Ssaezba\AppSupport\Console\Value;
+use Ssaezba\AppSupport\Tests\AppTestCase;
+use Ssaezba\AppSupport\Tests\Support\ConfigurableCommand;
+use Ssaezba\AppSupport\Tests\Support\LoggedError;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**

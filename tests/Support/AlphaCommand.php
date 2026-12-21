@@ -1,8 +1,8 @@
 <?php
 
-namespace AppSupport\Tests\Support;
+namespace Ssaezba\AppSupport\Tests\Support;
 
-use AppSupport\Console\Command;
+use Ssaezba\AppSupport\Console\Command;
 
 /**
  * Command of the tests that does nothing, to have commands to list

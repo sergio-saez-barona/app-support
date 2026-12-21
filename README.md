@@ -23,7 +23,7 @@ Create an entry point script (e.g. `bin/myapp`):
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use AppSupport\Console\Console;
+use Ssaezba\AppSupport\Console\Console;
 
 $app = new Console(dirname(__DIR__));
 $command = $app->parseCommand($argv);
@@ -69,9 +69,9 @@ Then define your command:
 
 namespace App\Commands;
 
-use AppSupport\Console\Argument;
-use AppSupport\Console\Command;
-use AppSupport\Console\Terminal;
+use Ssaezba\AppSupport\Console\Argument;
+use Ssaezba\AppSupport\Console\Command;
+use Ssaezba\AppSupport\Console\Terminal;
 
 class GreetCommand extends Command
 {

@@ -1,7 +1,7 @@
 <?php
 
 
-namespace AppSupport\Console;
+namespace Ssaezba\AppSupport\Console;
 
 
 abstract class CLIItem
