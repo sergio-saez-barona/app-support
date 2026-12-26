@@ -3,7 +3,7 @@
   "description": "Lightweight support for PHP command line applications: console, commands, options, configuration, container, facades and logging",
   "type": "library",
   "license": "MIT",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "authors": [
     {
       "name": "Sergio Sáez",
@@ -20,7 +20,6 @@
     "php-collective/toml": "^0.1.5"
   },
   "require-dev": {
-    "php": ">=8.4",
     "phpunit/phpunit": "^13.4"
   },
   "autoload": {
@@ -37,11 +36,15 @@
     }
   },
   "bin": [
-    "bin/php-bump-version"
+    "bin/php-bump-version",
+    "bin/php-file-header"
   ],
   "scripts": {
     "test": "phpunit"
   },
   "minimum-stability": "dev",
-  "prefer-stable": true
+  "prefer-stable": true,
+  "extra": {
+    "copyright-year": "2022"
+  }
 }

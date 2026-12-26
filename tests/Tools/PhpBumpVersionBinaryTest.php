@@ -48,7 +48,7 @@ final class PhpBumpVersionBinaryTest extends TestCase
     {
         $composer = json_decode(file_get_contents(__DIR__ . '/../../composer.json'), true);
 
-        $this->assertSame(['bin/php-bump-version'], $composer['bin']);
+        $this->assertContains('bin/php-bump-version', $composer['bin']);
     }
 
     public function testPrintsTheVersion(): void
