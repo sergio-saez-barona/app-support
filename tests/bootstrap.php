@@ -1,4 +1,11 @@
 <?php
+/**
+ * This file is part of ssaezba/app-support.
+ *
+ * @author Sergio Sáez <ssaezba@upv.edu.es>
+ * @copyright 2022-2026 Sergio Sáez
+ * @license MIT
+ */
 
 // The autoloader of this package, or the one of the project that has it in its vendor directory
 $autoloaders = [__DIR__ . '/../vendor/autoload.php', __DIR__ . '/../../../autoload.php'];

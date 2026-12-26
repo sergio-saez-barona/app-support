@@ -1,4 +1,11 @@
 <?php
+/**
+ * This file is part of ssaezba/app-support.
+ *
+ * @author Sergio Sáez <ssaezba@upv.edu.es>
+ * @copyright 2022-2026 Sergio Sáez
+ * @license MIT
+ */
 
 namespace Ssaezba\AppSupport\Console;
 
