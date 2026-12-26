@@ -32,15 +32,15 @@ the new version and the date of today. Only those values are changed.
 With --sync and no bump level, the version of composer.json is copied to
 config/app.php (with the date, only if the version there was different).
 
-With --tag, the changed files are committed ("Bump version to X.Y.Z", only those
-files) and the annotated git tag vX.Y.Z is created, as used by Composer and
+With --tag, the changed files are committed (only those files, with the message
+"Version X.Y.Z" or the one of --message) and the annotated git tag vX.Y.Z is created, as used by Composer and
 Packagist. Without a bump level, --tag only tags the current version. Nothing is
 pushed: the command to push the branch and the tag is printed.
 
 With no option at all, the current version is printed.
 
 Usage:
-    php-bump-version [--major | --minor | --patch] [--sync] [--tag] [--date YYYY-MM-DD] [--dry-run]
+    php-bump-version [--major | --minor | --patch] [--sync] [--tag [--message TEXT]] [--date YYYY-MM-DD] [--dry-run]
 
 Options:
     --major             bump the major component
@@ -48,6 +48,7 @@ Options:
     --patch             bump the patch component
     --sync              copy the current version to config/app.php (no bump)
     --tag               commit the changed files and create the git tag vX.Y.Z
+    --message TEXT      message of the commit of --tag (default: "Version X.Y.Z")
     --date YYYY-MM-DD   date to write in config/app.php (default: today, in the
                         time zone of PHP)
     --dry-run           show what would change, without writing any file
@@ -92,6 +93,7 @@ EOT;
         $level = null;
         $sync = false;
         $tag = false;
+        $message = null;
         $dryRun = false;
         $date = null;
         for ($i = 0; $i < count($args); $i++) {
@@ -105,6 +107,11 @@ EOT;
                 $sync = true;
             } elseif ($arg === '--tag') {
                 $tag = true;
+            } elseif ($arg === '--message' || str_starts_with($arg, '--message=')) {
+                $message = $arg === '--message' ? ($args[++$i] ?? null) : substr($arg, strlen('--message='));
+                if ($message === null || trim($message) === '') {
+                    throw new \InvalidArgumentException('--message needs a text');
+                }
             } elseif ($arg === '--dry-run') {
                 $dryRun = true;
             } elseif ($arg === '--date' || str_starts_with($arg, '--date=')) {
@@ -144,6 +151,10 @@ EOT;
 
         $new = $level !== null ? VersionBumper::bump($current, $level) : $current;
         VersionBumper::parse($new);
+
+        if ($message !== null && !$tag) {
+            throw new \InvalidArgumentException('--message needs --tag');
+        }
 
         // Git is checked before anything is written
         $tagName = "v{$new}";
@@ -201,7 +212,7 @@ EOT;
             $files = array_map(fn($file) => substr($file, strlen($dir) + 1), array_keys($writes));
             if (!empty($files)) {
                 fwrite($this->out, "{$prefix}Committed: " . implode(', ', $files) . "\n");
-                $dryRun || $this->git($dir, array_merge(['commit', '-q', '-m', "Bump version to {$new}", '--'], $files));
+                $dryRun || $this->git($dir, array_merge(['commit', '-q', '-m', $message ?? "Version {$new}", '--'], $files));
             }
             fwrite($this->out, "{$prefix}Created tag {$tagName}\n");
             $dryRun || $this->git($dir, ['tag', '-a', $tagName, '-m', "Version {$new}"]);

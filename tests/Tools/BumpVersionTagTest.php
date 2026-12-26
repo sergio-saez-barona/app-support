@@ -73,7 +73,7 @@ final class BumpVersionTagTest extends TestCase
         $this->assertStringContainsString('Created tag v1.5.0', $out);
         $this->assertStringContainsString('git push origin main v1.5.0', $out);
         $this->assertSame('v1.5.0', $this->sh('git tag --list'));
-        $this->assertSame('Bump version to 1.5.0', $this->sh('git log -1 --format=%s'));
+        $this->assertSame('Version 1.5.0', $this->sh('git log -1 --format=%s'));
         $this->assertSame("composer.json\nconfig/app.php", $this->sh('git show --name-only --format= HEAD'));
         // Other changes are not committed
         $this->assertSame(' M README.md', $this->sh('git status --porcelain'));
@@ -131,5 +131,22 @@ final class BumpVersionTagTest extends TestCase
 
         $this->assertSame(1, $code);
         $this->assertStringContainsString('--tag needs a git working copy', $err);
+    }
+
+    public function testTheMessageOfTheCommitCanBeGiven(): void
+    {
+        [$code, , $err] = $this->cli(['--patch', '--tag', '--message', 'Release 1.4.3: fixes']);
+
+        $this->assertSame(0, $code, $err);
+        $this->assertSame('Release 1.4.3: fixes', $this->sh('git log -1 --format=%s'));
+        $this->assertSame('v1.4.3', $this->sh('git tag --list'));
+    }
+
+    public function testMessageNeedsTag(): void
+    {
+        [$code, , $err] = $this->cli(['--patch', '--message', 'Text']);
+
+        $this->assertSame(1, $code);
+        $this->assertStringContainsString('--message needs --tag', $err);
     }
 }

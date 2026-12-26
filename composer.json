@@ -3,7 +3,7 @@
   "description": "Lightweight support for PHP command line applications: console, commands, options, configuration, container, facades and logging",
   "type": "library",
   "license": "MIT",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "authors": [
     {
       "name": "Sergio Sáez",
