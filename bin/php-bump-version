@@ -9,7 +9,7 @@
 
 $autoloaders = [
     $GLOBALS['_composer_autoload_path'] ?? null,    // the project, when Composer runs the program
-    __DIR__ . '/../../../autoload.php',             // installed as a dependency: vendor/ssaezba/appsupport/bin
+    __DIR__ . '/../../../autoload.php',             // installed as a dependency: vendor/ssaezba/app-support/bin
     __DIR__ . '/../vendor/autoload.php',            // this package on its own
 ];
 foreach ($autoloaders as $autoloader) {

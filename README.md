@@ -10,7 +10,7 @@ A lightweight PHP library for building command-line applications. It provides co
 ## Installation
 
 ```bash
-composer require ssaezba/appsupport
+composer require ssaezba/app-support
 ```
 
 ## Quick Start
@@ -202,9 +202,17 @@ Detailed documentation is available in the `doc/` directory:
 - [Helper Functions](doc/Helpers.md) — `app()`, `env()`, `load_config()`
 - [Facades](doc/Facades.md) — Cache, Config, and Log facades
 
+## Relation with Laravel
+
+This library was written as a much lighter alternative to the parts of the [Laravel](https://laravel.com)
+framework that a command line application needs: the service container, the facades, the configuration
+repository and the console application. It is not a clean-room implementation: its design, its directory
+structure and part of its code follow Laravel closely, although the code has been written again and adapted.
+Laravel is distributed under the MIT License; its copyright notice is included in [LICENSE](LICENSE).
+
 ## License
 
-See [composer.json](composer.json) for package metadata.
+MIT. See [LICENSE](LICENSE), which also contains the notice of Laravel.
 
 ## Tests
 The tests use [PHPUnit](https://phpunit.de) (a development dependency, PHP 8.4 or later):
@@ -213,7 +221,7 @@ composer install
 composer test            # or: vendor/bin/phpunit
 ```
 When the package is installed in another project, they can be run with the PHPUnit of that project:
-`vendor/bin/phpunit -c vendor/ssaezba/appsupport/phpunit.xml.dist`.
+`vendor/bin/phpunit -c vendor/ssaezba/app-support/phpunit.xml.dist`.
 
 They cover the definition of options and flags (`Command::loadOptions()` and `loadFlags()`, positional and
 associative formats), the parsing of options and arguments, the command sections, the output of the `help`,

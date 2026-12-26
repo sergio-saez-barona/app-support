@@ -25,16 +25,22 @@ the new version and the date of today. Only those values are changed.
 With --sync and no bump level, the version of composer.json is copied to
 config/app.php (with the date, only if the version there was different).
 
+With --tag, the changed files are committed ("Bump version to X.Y.Z", only those
+files) and the annotated git tag vX.Y.Z is created, as used by Composer and
+Packagist. Without a bump level, --tag only tags the current version. Nothing is
+pushed: the command to push the branch and the tag is printed.
+
 With no option at all, the current version is printed.
 
 Usage:
-    php-bump-version [--major | --minor | --patch] [--sync] [--date YYYY-MM-DD] [--dry-run]
+    php-bump-version [--major | --minor | --patch] [--sync] [--tag] [--date YYYY-MM-DD] [--dry-run]
 
 Options:
     --major             bump the major component
     --minor             bump the minor component
     --patch             bump the patch component
     --sync              copy the current version to config/app.php (no bump)
+    --tag               commit the changed files and create the git tag vX.Y.Z
     --date YYYY-MM-DD   date to write in config/app.php (default: today, in the
                         time zone of PHP)
     --dry-run           show what would change, without writing any file
@@ -78,6 +84,7 @@ EOT;
     {
         $level = null;
         $sync = false;
+        $tag = false;
         $dryRun = false;
         $date = null;
         for ($i = 0; $i < count($args); $i++) {
@@ -89,6 +96,8 @@ EOT;
                 $level = substr($arg, 2);
             } elseif ($arg === '--sync') {
                 $sync = true;
+            } elseif ($arg === '--tag') {
+                $tag = true;
             } elseif ($arg === '--dry-run') {
                 $dryRun = true;
             } elseif ($arg === '--date' || str_starts_with($arg, '--date=')) {
@@ -117,7 +126,7 @@ EOT;
             throw new \InvalidArgumentException('could not read the "version" of composer.json (add one, e.g. "version": "0.1.0")');
         }
 
-        if ($level === null && !$sync) {
+        if ($level === null && !$sync && !$tag) {
             if ($date !== null) {
                 throw new \InvalidArgumentException('--date needs --major, --minor, --patch or --sync');
             }
@@ -129,6 +138,12 @@ EOT;
         $new = $level !== null ? VersionBumper::bump($current, $level) : $current;
         VersionBumper::parse($new);
 
+        // Git is checked before anything is written
+        $tagName = "v{$new}";
+        if ($tag) {
+            $this->checkGit($dir, $tagName);
+        }
+
         // Everything is prepared before anything is written
         $writes = [];
         $prefix = $dryRun ? '(dry run) ' : '';
@@ -138,7 +153,7 @@ EOT;
         }
 
         $configFile = "{$dir}/config/app.php";
-        if (is_file($configFile)) {
+        if (is_file($configFile) && ($level !== null || $sync)) {
             $source = file_get_contents($configFile);
             $before = VersionBumper::updateAppConfig($source, null, null);
             if (!$before['version']['found']) {
@@ -175,7 +190,54 @@ EOT;
             }
         }
 
+        if ($tag) {
+            $files = array_map(fn($file) => substr($file, strlen($dir) + 1), array_keys($writes));
+            if (!empty($files)) {
+                fwrite($this->out, "{$prefix}Committed: " . implode(', ', $files) . "\n");
+                $dryRun || $this->git($dir, array_merge(['commit', '-q', '-m', "Bump version to {$new}", '--'], $files));
+            }
+            fwrite($this->out, "{$prefix}Created tag {$tagName}\n");
+            $dryRun || $this->git($dir, ['tag', '-a', $tagName, '-m', "Version {$new}"]);
+            $branch = trim($this->git($dir, ['rev-parse', '--abbrev-ref', 'HEAD']));
+            fwrite($this->out, "To publish it: git push origin {$branch} {$tagName}\n");
+        }
+
         return 0;
+    }
+
+    /**
+     * The project has to be a git working copy, the tag must not exist and the files that are going to
+     * be committed (composer.json, config/app.php) cannot have other changes
+     */
+    private function checkGit(string $dir, string $tagName): void
+    {
+        if (trim($this->git($dir, ['rev-parse', '--is-inside-work-tree'], false)) !== 'true') {
+            throw new \InvalidArgumentException('--tag needs a git working copy');
+        }
+        if ($this->git($dir, ['tag', '--list', $tagName]) !== '') {
+            throw new \InvalidArgumentException("the tag {$tagName} already exists");
+        }
+        $changed = $this->git($dir, ['status', '--porcelain', '--', 'composer.json', 'config/app.php']);
+        if ($changed !== '') {
+            throw new \InvalidArgumentException('composer.json or config/app.php have uncommitted changes: commit them first');
+        }
+    }
+
+    /**
+     * Runs git in the project and returns its output
+     *
+     * @param string[] $args
+     */
+    private function git(string $dir, array $args, bool $mustSucceed = true): string
+    {
+        $command = 'git -C ' . escapeshellarg($dir) . ' ' . implode(' ', array_map('escapeshellarg', $args)) . ' 2>&1';
+        exec($command, $output, $code);
+        $text = implode("\n", $output);
+        if ($code !== 0 && $mustSucceed) {
+            throw new \InvalidArgumentException("git {$args[0]} failed: {$text}");
+        }
+
+        return $code === 0 ? ($text === '' ? '' : $text . "\n") : '';
     }
 
     private function date(string $value): string

@@ -1,5 +1,18 @@
 {
-  "name": "ssaezba/appsupport",
+  "name": "ssaezba/app-support",
+  "description": "Lightweight support for PHP command line applications: console, commands, options, configuration, container, facades and logging",
+  "type": "library",
+  "license": "MIT",
+  "version": "2.1.0",
+  "authors": [
+    {
+      "name": "Sergio Sáez",
+      "email": "ssaezba@upv.edu.es",
+      "homepage": "https://github.com/sergio-saez-barona",
+      "role": "Developer"
+    }
+  ],
+  "homepage": "https://github.com/sergio-saez-barona/app-support",
   "require": {
     "php": ">=8.2",
     "psr/log": "^3.0",
@@ -29,7 +42,6 @@
   "scripts": {
     "test": "phpunit"
   },
-  "version": "2.0.0",
   "minimum-stability": "dev",
   "prefer-stable": true
 }
