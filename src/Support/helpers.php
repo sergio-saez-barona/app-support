@@ -16,7 +16,7 @@ if (!function_exists('app')) {
      * @param string|null $abstract
      * @return Console | object
      */
-    function app(string $abstract = null)
+    function app(?string $abstract = null)
     {
         if (!is_null($abstract)) {
             return Console::getInstance()->resolve($abstract);

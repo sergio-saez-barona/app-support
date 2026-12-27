@@ -254,7 +254,7 @@ class Container implements \Ssaezba\AppSupport\Contracts\Container
      * @param Container|null $container
      * @return Container|null
      */
-    public static function setInstance(Container $container = null): ?static
+    public static function setInstance(?Container $container = null): ?static
     {
         return static::$instance = $container;
     }
